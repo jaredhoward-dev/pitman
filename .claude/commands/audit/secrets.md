@@ -6,7 +6,7 @@ Audit for secrets, env vars and keys that should be server-only but are reachabl
 
 ## Goal
 
-Production secrets live SOPS-encrypted in the **sibling `infra-secrets` repo** (`infra-secrets/pitman/`), NOT in this repo. Pitman's own secrets are few: the CloudFront shared secret and the two auth keys are Terraform `random_password` values (in state and the Lambda's environment, an accepted gap in `docs/security.md`), the Cape Farm Mapper token (`CFM_TOKEN`) is the operator's, and CI holds `AUTH_KIT_READ_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN` and the Dependabot `DEPENDABOT_LOCKFILE_PAT`. The frontend has only `PUBLIC_*` values, inlined at build. Find any key on the wrong side, confirm no secret (encrypted or not) is committed here, and confirm history is clean.
+Production secrets live SOPS-encrypted in the **sibling `infra-secrets` repo** (`infra-secrets/pitman/`), NOT in this repo. Pitman's own secrets are few: the CloudFront shared secret and the two auth keys are Terraform `random_password` values (in state and the Lambda's environment, an accepted gap in `docs/security.md`), the Cape Farm Mapper token (`CFM_TOKEN`) is the operator's, and CI holds `AUTH_KIT_READ_TOKEN` (as an Actions and a Dependabot secret) and `CLAUDE_CODE_OAUTH_TOKEN`. The frontend has only `PUBLIC_*` values, inlined at build. Find any key on the wrong side, confirm no secret (encrypted or not) is committed here, and confirm history is clean.
 
 **Never decrypt, print or read a secret value** (no `sops -d`, no `aws lambda get-function-configuration`, no `terraform output` of a sensitive value). SOPS keeps key names in plaintext, so names can be compared without decrypting; values are the operator's to check.
 

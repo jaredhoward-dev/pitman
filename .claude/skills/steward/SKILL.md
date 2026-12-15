@@ -65,7 +65,6 @@ Run the same command the job runs, scoped to what failed. Install once with
 | `.github/workflows/deploy-backend.yml` / `deploy-frontend.yml` / Decide whether to deploy (`gate`) | `node --test scripts/deploy/deploy-gate.test.mjs`. Runs after CI succeeds on a push to main (`workflow_run`), or by hand; its error names the refusal (a manual run off `main`, or no successful CI run on that commit: wait for or re-run CI). Skipped means CI failed or the repo variables aren't set, not a bug |
 | `.github/workflows/deploy-backend.yml` / Build Lambda bundle (`build`) | `pnpm check && pnpm build` (the Lambda bundle is `pnpm backend build`). The `deploy` job runs only behind the `production` environment's approval; its smoke test is `curl -fsS "$SITE/api/health"` |
 | `.github/workflows/deploy-frontend.yml` / Build + CSP check (`build`) | `pnpm build && node infra/scripts/check-csp.mjs frontend/build`. Its `deploy` job is behind `production` too |
-| `.github/workflows/dependabot-lockfile.yml` | `pnpm install --lockfile-only --ignore-scripts` on the Dependabot branch; it commits the root `pnpm-lock.yaml` back |
 | `.github/workflows/pr-title-lint.yml` (PRs only) | the title is `type(scope): lowercase subject`, no trailing period, type one of `feat fix chore docs refactor test perf ci build revert` |
 | `.github/workflows/labeler.yml` (PRs only) | no local equivalent. "Resource not accessible by integration" is a known repo-settings issue (`docs/decisions.md` § Repository follow-ups) |
 | `.github/workflows/pr-mergeable.yml` (PRs only) | a conflict: see below |

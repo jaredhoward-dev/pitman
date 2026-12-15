@@ -486,8 +486,8 @@ installed from git at a pinned tag (`backend/package.json`). Its operator
 setup is jaredhoward-dev/auth-kit#2; the pitman side:
 
 - **CI access.** Every workflow that runs `pnpm install` (`ci.yml`,
-  `audit.yml`, `coverage.yml`, `deploy-backend.yml`, `deploy-frontend.yml`, `fresh-clone.yml`,
-  `dependabot-lockfile.yml`) fetches auth-kit with the
+  `audit.yml`, `coverage.yml`, `deploy-backend.yml`, `deploy-frontend.yml`, `fresh-clone.yml`)
+  fetches auth-kit with the
   **`AUTH_KIT_READ_TOKEN`** secret: a fine-grained token limited to
   `jaredhoward-dev/auth-kit` with Contents read-only (write its expiry down). It
   must be stored twice, as an **Actions** secret and as a **Dependabot**
@@ -510,8 +510,8 @@ setup is jaredhoward-dev/auth-kit#2; the pitman side:
   fails if one does. Installs are a little slower for it. Caches saved before
   the change must be deleted (`gh cache delete --all`) before the repo goes
   public (§ First deploy). `dependabot.yml` reads it through its `github-auth-kit`
-  registry, and `dependabot-lockfile.yml`'s regenerate job gets it (read-only,
-  with `--ignore-scripts`) so it can resolve the lockfile. `claude.yml` doesn't
+  registry, so Dependabot updates `pnpm-lock.yaml` itself in the same commit
+  (there is no lockfile-sync workflow). `claude.yml` doesn't
   get it, so Claude's own `pnpm install` there can't fetch auth-kit.
 - **Bumping auth-kit.** Dependabot proposes new tags without the 7-day
   cooldown. pnpm 10 builds a git dependency only when its exact resolution is
