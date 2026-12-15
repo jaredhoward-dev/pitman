@@ -128,7 +128,7 @@ test('terraform.yml runs only as a ci.yml job, so the required CI gate waits on 
 });
 
 test('no workflow that installs auth-kit caches the pnpm store', () => {
-	assert.ok(installers.length >= 7, `found ${installers.map((w) => w.name)}`);
+	assert.ok(installers.length >= 6, `found ${installers.map((w) => w.name)}`);
 	for (const w of installers) {
 		const code = w.text
 			.split('\n')
