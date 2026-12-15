@@ -35,7 +35,7 @@ The scheduled `.github/workflows/audit.yml` runs `pnpm audit` weekly and files a
    - An ecosystem with no manifest in the repo (for example `pip` with no Python files) is noise; flag it as Low.
    - Weekly schedules, grouped minor/patch updates.
 
-4. **Lockfile.** Dependabot updates the root `pnpm-lock.yaml` itself, in the same commit as the `package.json` change, auth-kit included (through the `github-auth-kit` registry); there is no lockfile-sync workflow. A Dependabot PR that changes a `package.json` but not `pnpm-lock.yaml` is a finding (High): CI's `--frozen-lockfile` install will fail on it.
+4. **Lockfile.** Dependabot updates the root `pnpm-lock.yaml` itself, in the same commit as the `package.json` change, auth-kit included (through the `github-auth-kit` registry); there is no lockfile-sync workflow. A Dependabot PR that changes a `package.json` but not `pnpm-lock.yaml` is a finding (Medium): CI's `--frozen-lockfile` install fails loudly on it, so it can't merge unnoticed.
 
 5. **Auth-kit pin.** `backend/package.json` pins `github:jaredhoward-dev/auth-kit#v<tag>`; the commit in `pnpm-workspace.yaml`'s allowlist matches the lockfile's resolution, so a moved tag can't run new build code without a reviewed change.
 
