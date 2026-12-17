@@ -7,7 +7,7 @@
 // batch reaches the mail worker (which redelivers it) even when sign-in is unconfigured, and is never
 // handed to the bounce handler (which would drop it as unreadable).
 import type { Context, SQSEvent } from 'aws-lambda';
-import { handle, type LambdaEvent } from 'hono/aws-lambda';
+import { handle, type LambdaEvent } from '@hono/aws-lambda';
 import { createApp } from './app.js';
 import { handleMailEvents, isSqsEvent } from './auth/mailEvents.js';
 import { fromQueue } from './auth/mailQueue.js';
