@@ -35,7 +35,7 @@ export function clientKey(c: Context): string {
 	return entries.at(-1) || 'local';
 }
 
-/** The address that opened the connection to the Function URL, from the Lambda event (hono/aws-lambda puts it on `c.env`). */
+/** The address that opened the connection to the Function URL, from the Lambda event (@hono/aws-lambda puts it on `c.env`). */
 function connectingAddress(c: Context): string | undefined {
 	const env = c.env as { event?: { requestContext?: { http?: { sourceIp?: unknown } } } } | undefined;
 	const ip = env?.event?.requestContext?.http?.sourceIp;

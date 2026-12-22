@@ -248,7 +248,7 @@ shared by two entry points:
 
 - `src/server.ts` — local dev via `@hono/node-server` on port 3001.
   `tsx watch` reloads on change.
-- `src/lambda.ts` — AWS Lambda entry via `hono/aws-lambda`.
+- `src/lambda.ts` — AWS Lambda entry via `@hono/aws-lambda`.
 
 Handler code, routing, and middleware are identical across both — the only
 difference is how requests reach the app.
