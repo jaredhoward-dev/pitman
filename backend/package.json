@@ -34,7 +34,7 @@
 		"@types/node": "26.6.12",
 		"@vitest/coverage-v8": "5.1.2",
 		"esbuild": "0.28.2",
-		"nodemailer": "10.6.7",
+		"nodemailer": "11.1.0",
 		"tsx": "4.23.16",
 		"typescript": "6.0.3",
 		"vitest": "5.1.2"
